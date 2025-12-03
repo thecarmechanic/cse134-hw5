@@ -30,7 +30,7 @@ h1, h2, h3 {
 }
 
 h1 {
-    font-size: 2.5rem;
+    font-size: 3rem;
 }
 
 h2 {
@@ -186,8 +186,4 @@ main .author, .subtitle {
 
 ::view-transition-new(root) {
   animation: 1s ease-in fadeIn;
-}
-
-::view-transition-new(*) {
-    animation: 2s linear fadeInFromCenter;
 }

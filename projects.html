@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
-        <title>Carmen's Projects</title>
+        <title>Carmen's Portfolio</title>
         <meta charset="utf-8">
-        <meta name="description" content="Featured projects that Carmen has made in web development, design, and ml research projects.">
+        <meta name="synopsis" content="Carmen's education, technical work, and featured side quests.">
         <meta name="viewport" content="width=device-width,initial-scale=1.0">
         <meta name="color-scheme" content="light dark">
         <link href="./assets/icons/fried-egg.svg" rel="icon">
@@ -14,11 +14,67 @@
         <link href="./css/dark.css" media="(prefers-color-scheme: dark)" rel="stylesheet">
         <link href="./css/oldfashioned.css" media="not all" rel="stylesheet">
         <style>
+            main {
+                display: flex;
+                flex-direction: column;
+            }
+            .cards {
+                @media (min-width: 480px) {
+                    display: flex;
+                    overflow: scroll;
+                    justify-content: space-around;
+                }
+                @media (max-width: 480px) {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 1em;
+                }
+            }
             project-card {
                 border: 1px solid;
-                display: block;
-                width: fit-content;
-                max-width: 512px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                @media (min-width: 768px) {
+                    font-size: 16px;
+                    width: 30vw;
+                    max-width: 300px;
+                }
+                @media (max-width: 768px),(min-width: 480px) {
+                   font-size: 12px;
+                   width: 30vw;
+                   min-width: 160px;
+                   max-width: 230px;
+                }
+                @media (max-width: 480px) {
+                   font-size: 12px;
+                   width: 75vw;
+                   max-width: 270px;
+                }
+            }
+            project-card .cardHeader {
+                width: 100%;
+                display: inherit;
+                justify-content: space-between;
+                align-items: center;
+            }
+            project-card .cardHeader h3 {
+                font-size: 1.25em;
+            }
+            project-card .tags {
+                width: 100%;
+                display: inherit;
+                justify-content: space-evenly;
+                vertical-align: center;
+            }
+            project-card .tags project-tag{
+                border: 1px var;
+                padding: 2px;
+                outline: 1px solid;
+                font-size: 0.75em;
+                max-width: 5rem;
+                height: fit-content;
             }
         </style>
     </head>
@@ -49,36 +105,132 @@
             </scheme-toggle>
         </header>
         <main>
-            <section title="Technical Projects">
-                <a href=""></a>
-                <hgroup>
-                    <h2>Technical Projects</h2>
-                    <p>Web app proceses and more fun stuff.</p>
+            <h1>PORTFOLIO NEWS</h1>
+            <section title="Projects & Technical Work">
+                <hgroup class="subsection">
+                    <h2>TECHNICAL PROJECTS</h2>
+                    <p>A mix of personal, class, and work technical projects that I am particularly proud of, whether it's for the aesthetics, the knowledge I gained, or how much it challenged my skills.</p>
                 </hgroup>
-                <project-card>
-                    <h3>Photo Gallery</h3>
-                    <a href="https://thecarmechanic.github.io/photo-gallery/" class="img-link">
-                    </a>
-                    <p>A practice in design and vanilla html + css layout. Proof you don't need javascript and flexbox to make things pretty!</p>
-                </project-card>
+                <div class="cards">
+                    <project-card>
+                        <hgroup class="cardHeader">
+                            <h3>RETRO PHOTO GALLERY</h3>
+                            <p class="genre">WEB DEV</p>
+                        </hgroup>
+                        <picture style="display: block;">
+                            <source media="(width<480px)" srcset="">
+                            <source media="(width>=480px) and (width<768px)" srcset="">
+                            <source media="(width>=768px)" srcset="">
+                            <img src="" alt="">
+                        </picture>
+                        <div class="tags">
+                            <project-tag>html</project-tag>
+                            <project-tag>css</project-tag>
+                        </div>
+                        <div class="content">
+                            <p class="preview">A Practice in Design and Layout With Flexbox.</p>
+                            <p class="synopsis">
+                                This is a single webpage developed using vanilla HTML and CSS. My goal with this project was to gain familiarity with Flexbox and apply the design principles such as the 
+                                Law of Proximity and Enclosure. It was one of the very first projects I made when I started learning web development and web design in 2022, and to this day I'm still proud of how it turned 
+                                out visually, though there is many things I would change with the knowledge I have gained since.
+                            </p>
+                            <p class="code">View my code and process <a href="https://thecarmechanic.github.io/photo-gallery/">here</a>.</p>
+                        </div>
+                    </project-card>
+                    <project-card>
+                        <hgroup class="cardHeader">
+                            <h3>PERSONAL WEBSITE</h3>
+                            <p class="genre">WEB DEV</p>
+                        </hgroup>
+                        <picture style="display: block;">
+                            <source media="(width<=480px)" srcset="">
+                            <source media="(width<=760px)" srcset="">
+                            <source media="(width>760px)" srcset="">
+                            <img src="" alt="Photograph of a cross section of artisan bread ">
+                        </picture>
+                        <div class="tags">
+                            <project-tag>html</project-tag>
+                            <project-tag>css</project-tag>
+                            <project-tag>javascript</project-tag>
+                        </div>
+                        <div class="content">
+                            <p class="preview">Designing and Developing a Multi-Page Site Without Frameworks.</p>
+                            <p class="synopsis">
+                                This newspaper-themed site is developed end-to-end without any frameworks, proving that the foundations can produce aesthetics and interactivity just as well or even better 
+                                than popular tools. Through this project, I learned how to maximize semantic meaning for accessibility through well structured markup, effectively use css grid and flexbox, add interactivity with javascript, and load fonts, images, and other media.
+                            </p>
+                            <p class="code">View my code and process <a href="https://github.com/thecarmechanic/cse134-hw5">here</a>.</p>
+                        </div>
+                    </project-card>
+                    <project-card>
+                        <hgroup class="cardHeader">
+                            <h3>MULTI-AGENT WAREHOUSE</h3>
+                            <p class="genre">MACHINE LEARNING</p>
+                        </hgroup>
+                        <picture style="display: block;">
+                            <source media="(width<=480px)" srcset="">
+                            <source media="(width<=760px)" srcset="">
+                            <source media="(width>760px)" srcset="">
+                            <img src="" alt="">
+                        </picture>
+                        <div class="tags">
+                            <project-tag style="max-width: fit-content;">deep reinforcement learning</project-tag>
+                            <project-tag>ai</project-tag>
+                            <project-tag>python</project-tag>
+                        </div>
+                        <div class="content">
+                            <p class="preview">Comparing Deep Learning Algorithms In Multi-Agent Warehouse Stimulation.</p>
+                            <p class="synopsis">
+                                A comparison of Tabular Q-Learning, DQN, and SEAC algorithms in the Robotic Warehouse (RWARE) environment. 
+                                Our exploration focused on how shared policies, reward shaping, and path-finding heuristics affect multi-agent learning and coordination.
+                            </p>
+                            <p class="code">View my code and process <a href="https://github.com/thecarmechanic/cse190-warehouse-bots">here</a>.</p>
+                        </div>
+                    </project-card>
+                </div>
+                
             </section>
             <section title="Creative Side Projects" id="side-projects">
-                <hgroup>
-                    <h2>Side Projects</h2>
-                    <p>When I relax, mess around, and have fun.</p>
+                <hgroup class="subsection">
+                    <h2>ART, WRITING, & TRAVELS</h2>
+                    <p>When I'm not coding, I'm writing stories or indulging in other creative or wordly pursuits. Below are a few recent works.</p>
                 </hgroup>
-                <project-card>
-                    <h3>Sourdough Diaries</h3>
-                    <a href="./assets/documents/sourdough-log.pdf" class="img-link" target="_blank" rel="noopener noreferrer">
-                    </a>
-                    <p>Musings on flour, water, wild yeast, and time.</p>
-                </project-card>
-                 <project-card>
-                    <h3>Creative Writing</h3>
-                    <a href="./assets/documents/sourdough-log.pdf" class="img-link" target="_blank" rel="noopener noreferrer">
-                    </a>
-                    <p>Writing samples. So many people I know have had a emo teen poetry phase.</p>
-                </project-card>
+                <div class="cards">
+                    <project-card>
+                        <hgroup class="cardHeader">
+                            <h3>DIVINELY HUMAN</h3>
+                            <p class="genre">CREATIVE WRITING</p>
+                        </hgroup>
+                        <picture style="display: block;">
+                            <source media="(width<=480px)" srcset="">
+                            <source media="(width<=760px)" srcset="">
+                            <source media="(width>760px)" srcset="">
+                            <img src="" alt="">
+                        </picture>
+                        <div class="tags">
+                            <project-tag>short fiction</project-tag>
+                        </div>
+                        <p class="preview">Musing on idealism, hope, and humanity from the perspective of immortals.</p>
+                        <p class="code">Contact me <a href="./form-with-js.html">here</a> if you want to read it or discuss fiction and writing.</p>
+                    </project-card>
+                    <project-card>
+                        <hgroup class="cardHeader">
+                            <h3>GARDEN SNAKES</h3>
+                            <p class="genre">CREATIVE WRITING</p>
+                        </hgroup>
+                        <picture style="display: block;">
+                            <source media="(width<=480px)" srcset="">
+                            <source media="(width<=760px)" srcset="">
+                            <source media="(width>760px)" srcset="">
+                            <img src="" alt="">
+                        </picture>
+                        <div class="tags">
+                            <project-tag>poetry</project-tag>
+                        </div>
+                        <p class="poetry">Reflections on mythical and physical visions of the self.</p>
+                        <p class="code">Contact me <a href="./form-with-js.html">here</a> if you want to read it or discuss poetry or writing.</p>
+                    </project-card>
+                </div>
             </section>
         </main>
         <footer>
