@@ -36,12 +36,14 @@
                 display: flex;
                 flex-direction: column;
                 align-items: center;
+                padding: 0.75em;
+                gap: 0.5em;
                 @media (min-width: 768px) {
                     font-size: 16px;
                     width: 30vw;
-                    max-width: 300px;
+                    max-width: 320px;
                 }
-                @media (max-width: 768px),(min-width: 480px) {
+                @media (max-width: 768px) and (min-width: 480px) {
                    font-size: 12px;
                    width: 30vw;
                    min-width: 160px;
@@ -59,22 +61,33 @@
                 justify-content: space-between;
                 align-items: center;
             }
+            project-card .cardHeader * {
+                margin: 0;
+            }
             project-card .cardHeader h3 {
                 font-size: 1.25em;
             }
             project-card .tags {
                 width: 100%;
                 display: inherit;
-                justify-content: space-evenly;
+                justify-content: start;
                 vertical-align: center;
             }
             project-card .tags project-tag{
-                border: 1px var;
                 padding: 2px;
                 outline: 1px solid;
                 font-size: 0.75em;
-                max-width: 5rem;
                 height: fit-content;
+                margin: 0 0.5em;
+                font-family: var(--default-script-font);
+            }
+            project-card .preview {
+                font-family: var(--default-header-font);
+                font-weight: 700;
+            }
+            project-card a[href] {
+                text-decoration: underline;
+                color: var(--valid-field);
             }
         </style>
     </head>
@@ -118,10 +131,10 @@
                             <p class="genre">WEB DEV</p>
                         </hgroup>
                         <picture style="display: block;">
-                            <source media="(width<480px)" srcset="">
-                            <source media="(width>=480px) and (width<768px)" srcset="">
-                            <source media="(width>=768px)" srcset="">
-                            <img src="" alt="">
+                            <source media="(width<480px)" srcset="./assets/images/demos-phone/pg-phone.png">
+                            <source media="(width>=480px) and (width<768px)" srcset="./assets/images/demos-tablet/pg-tab.png">
+                            <source media="(width>=768px)" srcset="./assets/images/demos-desktop/pg-desk.png">
+                            <img src="./assets/images/demos-desktop/pg-desk.png" alt="Image of a retro aesthetic photo gallery on a computer monitor">
                         </picture>
                         <div class="tags">
                             <project-tag>html</project-tag>
@@ -130,9 +143,9 @@
                         <div class="content">
                             <p class="preview">A Practice in Design and Layout With Flexbox.</p>
                             <p class="synopsis">
-                                This is a single webpage developed using vanilla HTML and CSS. My goal with this project was to gain familiarity with Flexbox and apply the design principles such as the 
-                                Law of Proximity and Enclosure. It was one of the very first projects I made when I started learning web development and web design in 2022, and to this day I'm still proud of how it turned 
-                                out visually, though there is many things I would change with the knowledge I have gained since.
+                                This is a single webpage developed using vanilla HTML and CSS. My goal was to gain fluency with Flexbox and apply the design principles such as the 
+                                Law of Proximity and Enclosure. It was one of the very first web projects I made, and  I'm still proud of how it turned out visually, though there is many things I 
+                                would change about it now with the knowledge I have gained.
                             </p>
                             <p class="code">View my code and process <a href="https://thecarmechanic.github.io/photo-gallery/">here</a>.</p>
                         </div>
@@ -143,10 +156,10 @@
                             <p class="genre">WEB DEV</p>
                         </hgroup>
                         <picture style="display: block;">
-                            <source media="(width<=480px)" srcset="">
-                            <source media="(width<=760px)" srcset="">
-                            <source media="(width>760px)" srcset="">
-                            <img src="" alt="Photograph of a cross section of artisan bread ">
+                            <source media="(width<=480px)" srcset="./assets/images/demos-phone/pw-phone.png">
+                            <source media="(width<=760px) and (width<768px)" srcset="./assets/images/demos-tablet/pw-tab.png">
+                            <source media="(width>=760px)" srcset="./assets/images/demos-desktop/pw-desk.png">
+                            <img src="./assets/images/demos-desktop/pw-desk.png" alt="Image of the homepage of this website on a computer monitor">
                         </picture>
                         <div class="tags">
                             <project-tag>html</project-tag>
@@ -156,8 +169,9 @@
                         <div class="content">
                             <p class="preview">Designing and Developing a Multi-Page Site Without Frameworks.</p>
                             <p class="synopsis">
-                                This newspaper-themed site is developed end-to-end without any frameworks, proving that the foundations can produce aesthetics and interactivity just as well or even better 
-                                than popular tools. Through this project, I learned how to maximize semantic meaning for accessibility through well structured markup, effectively use css grid and flexbox, add interactivity with javascript, and load fonts, images, and other media.
+                                I developed this newspaper-themed site end-to-end without any frameworks. Through this project, 
+                                I learned how to maximize semantic meaning for accessibility through well structured markup, effectively use css grid and flexbox, add interactivity with javascript, 
+                                and load media efficiently to create a web app that works with each user's unique network and browser conditions.
                             </p>
                             <p class="code">View my code and process <a href="https://github.com/thecarmechanic/cse134-hw5">here</a>.</p>
                         </div>
@@ -168,10 +182,10 @@
                             <p class="genre">MACHINE LEARNING</p>
                         </hgroup>
                         <picture style="display: block;">
-                            <source media="(width<=480px)" srcset="">
-                            <source media="(width<=760px)" srcset="">
-                            <source media="(width>760px)" srcset="">
-                            <img src="" alt="">
+                            <source media="(width<=480px)" srcset="./assets/images/demos-phone/rw-phone.png">
+                            <source media="(width<=760px) and (width<768px)" srcset="./assets/images/demos-tablet/rw-tab.png">
+                            <source media="(width>=760px)" srcset="./assets/images/demos-desktop/rw-desk.png">
+                            <img src="./assets/images/demos-desktop/rw-desk.png" alt="Image of the homepage of this website on a computer monitor">
                         </picture>
                         <div class="tags">
                             <project-tag style="max-width: fit-content;">deep reinforcement learning</project-tag>
@@ -202,10 +216,10 @@
                             <p class="genre">CREATIVE WRITING</p>
                         </hgroup>
                         <picture style="display: block;">
-                            <source media="(width<=480px)" srcset="">
-                            <source media="(width<=760px)" srcset="">
-                            <source media="(width>760px)" srcset="">
-                            <img src="" alt="">
+                            <source media="(width<=480px)" srcset="./assets/images/demos-phone/dh-phone.png">
+                            <source media="(width<=760px) and (width<768px)" srcset="./assets/images/demos-tablet/dh-tab.png">
+                            <source media="(width>=760px)" srcset="./assets/images/demos-desktop/dh-desk.png">
+                            <img src="./assets/images/demos-desktop/dh-desk.png" alt="Photograph of the Wellington Arch, London taken by Carmen">
                         </picture>
                         <div class="tags">
                             <project-tag>short fiction</project-tag>
@@ -219,15 +233,15 @@
                             <p class="genre">CREATIVE WRITING</p>
                         </hgroup>
                         <picture style="display: block;">
-                            <source media="(width<=480px)" srcset="">
-                            <source media="(width<=760px)" srcset="">
-                            <source media="(width>760px)" srcset="">
-                            <img src="" alt="">
+                            <source media="(width<=480px)" srcset="./assets/images/demos-phone/gs-phone.png">
+                            <source media="(width<=760px) and (width<768px)" srcset="./assets/images/demos-tablet/gs-tab.png">
+                            <source media="(width>=760px)" srcset="./assets/images/demos-desktop/gs-desk.png">
+                            <img src="./assets/images/demos-desktop/gh-desk.png" alt="Watercolor graphic of a garden with green trees and flowers">
                         </picture>
                         <div class="tags">
                             <project-tag>poetry</project-tag>
                         </div>
-                        <p class="poetry">Reflections on mythical and physical visions of the self.</p>
+                        <p class="preview">Reflections on mythical and physical visions of the self.</p>
                         <p class="code">Contact me <a href="./form-with-js.html">here</a> if you want to read it or discuss poetry or writing.</p>
                     </project-card>
                 </div>
