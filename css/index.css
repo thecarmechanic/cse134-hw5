@@ -41,10 +41,10 @@ h3 {
     font-size: 1.5rem;
 }
 
-p, legend, output {
+p, legend, output, ul {
     font-family: var(--default-body-font, sans-serif);
     font-weight: 400;
-    margin: 0.5rem auto;
+    margin: 0.5em auto;
 }
 
 a[href] {
@@ -184,7 +184,6 @@ main .author, .subtitle {
     }
 }
 /* Apply the custom animation to the old and new page states */
-
 ::view-transition-new(root) {
-  animation: 1s ease-in fadeIn;
+  animation: 2s ease-in fadeIn;
 }
