@@ -109,7 +109,6 @@ class ProjectCard extends HTMLElement {
             </div>
         `;
         this.populateTags();
-        console.log(this);
     }
 
     populateTags() {
