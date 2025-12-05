@@ -31,6 +31,9 @@
                     gap: 1em;
                 }
             }
+            #cardload {
+                text-align: center;
+            }
         </style>
         <script type="module" src="./js/projectcard.js" async></script>
         <script src="./js/loadprojectdata.js" async></script>
@@ -63,15 +66,16 @@
         </header>
         <main>
             <h1>PORTFOLIO NEWS</h1>
-            <button id="local">Load Local</button>
-            <button id="remote">Load Remote</button>
+            <div id="cardload">
+                <button id="local">Load Local</button>
+                <button id="remote">Load Remote</button>
+            </div>
             <section id="technical" title="Projects & Technical Work">
                 <hgroup class="subsection">
                     <h2>TECHNICAL PROJECTS</h2>
                     <p>A mix of personal, class, and work technical projects that I am particularly proud of, whether it's for the aesthetics, the knowledge I gained, or how much it challenged my skills.</p>
                 </hgroup>
                 <div id="tech_cards" class="cards"></div>
-                
             </section>
             <section title="Creative Side Projects" id="side-projects">
                 <hgroup class="subsection">

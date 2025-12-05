@@ -72,11 +72,12 @@ img {
 }
 
 button {
-    padding: 0.5rem;
+    padding: 0.5em;
     width:fit-content;
     cursor: pointer;
     background-color: var(--button-bg-color);
     color: var(--button-font-color);
+    border-radius: 10px;
 }
 
 form {
