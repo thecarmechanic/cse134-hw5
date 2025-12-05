@@ -32,7 +32,8 @@
                 }
             }
         </style>
-        <script src="./js/projectcard.js" async></script>
+        <script type="module" src="./js/projectcard.js" async></script>
+        <script src="./js/loadprojectdata.js" async></script>
     </head>
     <body>
         <header>
@@ -62,51 +63,14 @@
         </header>
         <main>
             <h1>PORTFOLIO NEWS</h1>
+            <button id="local">Load Local</button>
+            <button id="remote">Load Remote</button>
             <section id="technical" title="Projects & Technical Work">
                 <hgroup class="subsection">
                     <h2>TECHNICAL PROJECTS</h2>
                     <p>A mix of personal, class, and work technical projects that I am particularly proud of, whether it's for the aesthetics, the knowledge I gained, or how much it challenged my skills.</p>
                 </hgroup>
-                <div class="cards">
-                    <project-card
-                        proj_title="retro photo gallery"
-                        genre="web dev"
-                        image_urls='[ "./assets/images/demos-desktop/pg-desk.png","./assets/images/demos-tablet/pg-tab.png","./assets/images/demos-phone/pg-phone.png"]'
-                        image_content="Gallery of retro images on a computer monitor"
-                        tags='["html","css"]'
-                        preview="A Practice in Design and Layout With Flexbox."
-                        synopsis="This is a single webpage developed using vanilla HTML and CSS. My goal was to gain fluency with Flexbox and apply the design principles such as the 
-                                Law of Proximity and Enclosure. It was one of the very first web projects I made, and  I'm still proud of how it turned out visually, though there is many things I 
-                                would change about it now with the knowledge I have gained."
-                        link="https://thecarmechanic.github.io/photo-gallery/"
-                    >
-                    </project-card>
-                    <project-card
-                        proj_title="personal website"
-                        genre="web dev"
-                        image_urls='["./assets/images/demos-desktop/pw-desk.png","./assets/images/demos-tablet/pw-tab.png","./assets/images/demos-phone/pg-phone.png"]'
-                        image_content="The homepage of this website on a computer monitor"
-                        tags='["html","css","javascript"]'
-                        preview="Designing and Developing a Multi-Page Site Without Frameworks."
-                        synopsis="I developed this newspaper-themed site end-to-end without any frameworks. Through this project, 
-                                I learned how to maximize semantic meaning for accessibility through well structured markup, effectively use css grid and flexbox, 
-                                add interactivity with javascript, and load media efficiently to create a web app that works with each user's unique network and browser conditions."
-                        link="https://github.com/thecarmechanic/cse134-hw5"
-                    >
-                    </project-card>
-                    <project-card
-                        proj_title="multi-agent warehouse"
-                        genre="machine learning"
-                        image_urls='["./assets/images/demos-desktop/rw-desk.png","./assets/images/demos-tablet/rw-tab.png","./assets/images/demos-phone/rw-phone.png"]'
-                        image_content="A presentation titled 'Multi-Agent Warehouse' with a grid representing a warehouse and a few colored dots representing robots displayed on a monitor"
-                        tags='["deep reinforcement learning","ai","python"]'
-                        preview="Comparing Deep Learning Algorithms In Multi-Agent Warehouse Stimulation."
-                        synopsis="A comparison of Tabular Q-Learning, DQN, and SEAC algorithms in the Robotic Warehouse (RWARE) environment. 
-                                Our exploration focused on how shared policies, reward shaping, and path-finding heuristics affect multi-agent learning and coordination."
-                        link="https://github.com/thecarmechanic/cse190-warehouse-bot"
-                    >
-                    </project-card>
-                </div>
+                <div id="tech_cards" class="cards"></div>
                 
             </section>
             <section title="Creative Side Projects" id="side-projects">
@@ -114,30 +78,7 @@
                     <h2>ART, WRITING, & TRAVELS</h2>
                     <p>When I'm not coding, I'm writing stories or indulging in other creative or wordly pursuits. Below are a few recent works.</p>
                 </hgroup>
-                <div class="cards">
-                    <project-card
-                        proj_title="divinely human"
-                        genre="creative writing"
-                        image_urls='["./assets/images/demos-desktop/dh-desk.png","./assets/images/demos-tablet/dh-tab.png","./assets/images/demos-phone/dh-phone.png"]'
-                        image_content="Photograph of the Wellington Arch, London taken by Carmen"
-                        tags='["short fiction"]'
-                        preview="Musing on idealism, hope, and humanity from the perspective of immortals."
-                        synopsis="Reach out if you want to read it, or discuss anything about fiction and writing."
-                        link="./form-with-js.html"
-                    >
-                    </project-card>
-                    <project-card
-                        proj_title="garden snakes"
-                        genre="creative writing"
-                        image_urls='["./assets/images/demos-desktop/gs-desk.png","./assets/images/demos-tablet/gs-tab.png","./assets/images/demos-phone/gs-phone.png"]'
-                        image_content="Photograph of the Wellington Arch, London taken by Carmen"
-                        tags='["poetry"]'
-                        preview="Reflections on mythical and physical visions of the self."
-                        synopsis="Reach out if you want to read it, or discuss anything about poetry and writing."
-                        link="./form-with-js.html"
-                    >
-                    </project-card>
-                </div>
+                <div id="creative_cards" class="cards"></div>
             </section>
         </main>
         <footer>

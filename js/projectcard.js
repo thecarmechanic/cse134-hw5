@@ -15,7 +15,7 @@ class ProjectCard extends HTMLElement {
             }
 
         } catch {
-            console.error("image-urls attribute should be assigned as an array");
+            console.error("image_urls attribute should be assigned as an array");
         }
         const desktopurl = urls[0] || "";
         const tableturl = urls[1] || desktopurl;
