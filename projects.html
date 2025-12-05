@@ -31,65 +31,8 @@
                     gap: 1em;
                 }
             }
-            project-card {
-                border: 1px solid;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                padding: 0.75em;
-                gap: 0.5em;
-                @media (min-width: 768px) {
-                    font-size: 16px;
-                    width: 30vw;
-                    max-width: 320px;
-                }
-                @media (max-width: 768px) and (min-width: 480px) {
-                   font-size: 12px;
-                   width: 30vw;
-                   min-width: 160px;
-                   max-width: 230px;
-                }
-                @media (max-width: 480px) {
-                   font-size: 12px;
-                   width: 75vw;
-                   max-width: 270px;
-                }
-            }
-            project-card .cardHeader {
-                width: 100%;
-                display: inherit;
-                justify-content: space-between;
-                align-items: center;
-            }
-            project-card .cardHeader * {
-                margin: 0;
-            }
-            project-card .cardHeader h3 {
-                font-size: 1.25em;
-            }
-            project-card .tags {
-                width: 100%;
-                display: inherit;
-                justify-content: start;
-                vertical-align: center;
-            }
-            project-card .tags project-tag{
-                padding: 2px;
-                outline: 1px solid;
-                font-size: 0.75em;
-                height: fit-content;
-                margin: 0 0.5em;
-                font-family: var(--default-script-font);
-            }
-            project-card .preview {
-                font-family: var(--default-header-font);
-                font-weight: 700;
-            }
-            project-card a[href] {
-                text-decoration: underline;
-                color: var(--valid-field);
-            }
         </style>
+        <script src="./js/projectcard.js" async></script>
     </head>
     <body>
         <header>
@@ -119,87 +62,49 @@
         </header>
         <main>
             <h1>PORTFOLIO NEWS</h1>
-            <section title="Projects & Technical Work">
+            <section id="technical" title="Projects & Technical Work">
                 <hgroup class="subsection">
                     <h2>TECHNICAL PROJECTS</h2>
                     <p>A mix of personal, class, and work technical projects that I am particularly proud of, whether it's for the aesthetics, the knowledge I gained, or how much it challenged my skills.</p>
                 </hgroup>
                 <div class="cards">
-                    <project-card>
-                        <hgroup class="cardHeader">
-                            <h3>RETRO PHOTO GALLERY</h3>
-                            <p class="genre">WEB DEV</p>
-                        </hgroup>
-                        <picture style="display: block;">
-                            <source media="(width<480px)" srcset="./assets/images/demos-phone/pg-phone.png">
-                            <source media="(width>=480px) and (width<768px)" srcset="./assets/images/demos-tablet/pg-tab.png">
-                            <source media="(width>=768px)" srcset="./assets/images/demos-desktop/pg-desk.png">
-                            <img src="./assets/images/demos-desktop/pg-desk.png" alt="Image of a retro aesthetic photo gallery on a computer monitor">
-                        </picture>
-                        <div class="tags">
-                            <project-tag>html</project-tag>
-                            <project-tag>css</project-tag>
-                        </div>
-                        <div class="content">
-                            <p class="preview">A Practice in Design and Layout With Flexbox.</p>
-                            <p class="synopsis">
-                                This is a single webpage developed using vanilla HTML and CSS. My goal was to gain fluency with Flexbox and apply the design principles such as the 
+                    <project-card
+                        proj_title="retro photo gallery"
+                        genre="web dev"
+                        image_urls='[ "./assets/images/demos-desktop/pg-desk.png","./assets/images/demos-tablet/pg-tab.png","./assets/images/demos-phone/pg-phone.png"]'
+                        image_content="Gallery of retro images on a computer monitor"
+                        tags='["html","css"]'
+                        preview="A Practice in Design and Layout With Flexbox."
+                        synopsis="This is a single webpage developed using vanilla HTML and CSS. My goal was to gain fluency with Flexbox and apply the design principles such as the 
                                 Law of Proximity and Enclosure. It was one of the very first web projects I made, and  I'm still proud of how it turned out visually, though there is many things I 
-                                would change about it now with the knowledge I have gained.
-                            </p>
-                            <p class="code">View my code and process <a href="https://thecarmechanic.github.io/photo-gallery/">here</a>.</p>
-                        </div>
+                                would change about it now with the knowledge I have gained."
+                        link="https://thecarmechanic.github.io/photo-gallery/"
+                    >
                     </project-card>
-                    <project-card>
-                        <hgroup class="cardHeader">
-                            <h3>PERSONAL WEBSITE</h3>
-                            <p class="genre">WEB DEV</p>
-                        </hgroup>
-                        <picture style="display: block;">
-                            <source media="(width<=480px)" srcset="./assets/images/demos-phone/pw-phone.png">
-                            <source media="(width<=760px) and (width<768px)" srcset="./assets/images/demos-tablet/pw-tab.png">
-                            <source media="(width>=760px)" srcset="./assets/images/demos-desktop/pw-desk.png">
-                            <img src="./assets/images/demos-desktop/pw-desk.png" alt="Image of the homepage of this website on a computer monitor">
-                        </picture>
-                        <div class="tags">
-                            <project-tag>html</project-tag>
-                            <project-tag>css</project-tag>
-                            <project-tag>javascript</project-tag>
-                        </div>
-                        <div class="content">
-                            <p class="preview">Designing and Developing a Multi-Page Site Without Frameworks.</p>
-                            <p class="synopsis">
-                                I developed this newspaper-themed site end-to-end without any frameworks. Through this project, 
-                                I learned how to maximize semantic meaning for accessibility through well structured markup, effectively use css grid and flexbox, add interactivity with javascript, 
-                                and load media efficiently to create a web app that works with each user's unique network and browser conditions.
-                            </p>
-                            <p class="code">View my code and process <a href="https://github.com/thecarmechanic/cse134-hw5">here</a>.</p>
-                        </div>
+                    <project-card
+                        proj_title="personal website"
+                        genre="web dev"
+                        image_urls='["./assets/images/demos-desktop/pw-desk.png","./assets/images/demos-tablet/pw-tab.png","./assets/images/demos-phone/pg-phone.png"]'
+                        image_content="The homepage of this website on a computer monitor"
+                        tags='["html","css","javascript"]'
+                        preview="Designing and Developing a Multi-Page Site Without Frameworks."
+                        synopsis="I developed this newspaper-themed site end-to-end without any frameworks. Through this project, 
+                                I learned how to maximize semantic meaning for accessibility through well structured markup, effectively use css grid and flexbox, 
+                                add interactivity with javascript, and load media efficiently to create a web app that works with each user's unique network and browser conditions."
+                        link="https://github.com/thecarmechanic/cse134-hw5"
+                    >
                     </project-card>
-                    <project-card>
-                        <hgroup class="cardHeader">
-                            <h3>MULTI-AGENT WAREHOUSE</h3>
-                            <p class="genre">MACHINE LEARNING</p>
-                        </hgroup>
-                        <picture style="display: block;">
-                            <source media="(width<=480px)" srcset="./assets/images/demos-phone/rw-phone.png">
-                            <source media="(width<=760px) and (width<768px)" srcset="./assets/images/demos-tablet/rw-tab.png">
-                            <source media="(width>=760px)" srcset="./assets/images/demos-desktop/rw-desk.png">
-                            <img src="./assets/images/demos-desktop/rw-desk.png" alt="Image of the homepage of this website on a computer monitor">
-                        </picture>
-                        <div class="tags">
-                            <project-tag style="max-width: fit-content;">deep reinforcement learning</project-tag>
-                            <project-tag>ai</project-tag>
-                            <project-tag>python</project-tag>
-                        </div>
-                        <div class="content">
-                            <p class="preview">Comparing Deep Learning Algorithms In Multi-Agent Warehouse Stimulation.</p>
-                            <p class="synopsis">
-                                A comparison of Tabular Q-Learning, DQN, and SEAC algorithms in the Robotic Warehouse (RWARE) environment. 
-                                Our exploration focused on how shared policies, reward shaping, and path-finding heuristics affect multi-agent learning and coordination.
-                            </p>
-                            <p class="code">View my code and process <a href="https://github.com/thecarmechanic/cse190-warehouse-bots">here</a>.</p>
-                        </div>
+                    <project-card
+                        proj_title="multi-agent warehouse"
+                        genre="machine learning"
+                        image_urls='["./assets/images/demos-desktop/rw-desk.png","./assets/images/demos-tablet/rw-tab.png","./assets/images/demos-phone/rw-phone.png"]'
+                        image_content="A presentation titled 'Multi-Agent Warehouse' with a grid representing a warehouse and a few colored dots representing robots displayed on a monitor"
+                        tags='["deep reinforcement learning","ai","python"]'
+                        preview="Comparing Deep Learning Algorithms In Multi-Agent Warehouse Stimulation."
+                        synopsis="A comparison of Tabular Q-Learning, DQN, and SEAC algorithms in the Robotic Warehouse (RWARE) environment. 
+                                Our exploration focused on how shared policies, reward shaping, and path-finding heuristics affect multi-agent learning and coordination."
+                        link="https://github.com/thecarmechanic/cse190-warehouse-bot"
+                    >
                     </project-card>
                 </div>
                 
@@ -210,39 +115,27 @@
                     <p>When I'm not coding, I'm writing stories or indulging in other creative or wordly pursuits. Below are a few recent works.</p>
                 </hgroup>
                 <div class="cards">
-                    <project-card>
-                        <hgroup class="cardHeader">
-                            <h3>DIVINELY HUMAN</h3>
-                            <p class="genre">CREATIVE WRITING</p>
-                        </hgroup>
-                        <picture style="display: block;">
-                            <source media="(width<=480px)" srcset="./assets/images/demos-phone/dh-phone.png">
-                            <source media="(width<=760px) and (width<768px)" srcset="./assets/images/demos-tablet/dh-tab.png">
-                            <source media="(width>=760px)" srcset="./assets/images/demos-desktop/dh-desk.png">
-                            <img src="./assets/images/demos-desktop/dh-desk.png" alt="Photograph of the Wellington Arch, London taken by Carmen">
-                        </picture>
-                        <div class="tags">
-                            <project-tag>short fiction</project-tag>
-                        </div>
-                        <p class="preview">Musing on idealism, hope, and humanity from the perspective of immortals.</p>
-                        <p class="code">Contact me <a href="./form-with-js.html">here</a> if you want to read it or discuss fiction and writing.</p>
+                    <project-card
+                        proj_title="divinely human"
+                        genre="creative writing"
+                        image_urls='["./assets/images/demos-desktop/dh-desk.png","./assets/images/demos-tablet/dh-tab.png","./assets/images/demos-phone/dh-phone.png"]'
+                        image_content="Photograph of the Wellington Arch, London taken by Carmen"
+                        tags='["short fiction"]'
+                        preview="Musing on idealism, hope, and humanity from the perspective of immortals."
+                        synopsis="Reach out if you want to read it, or discuss anything about fiction and writing."
+                        link="./form-with-js.html"
+                    >
                     </project-card>
-                    <project-card>
-                        <hgroup class="cardHeader">
-                            <h3>GARDEN SNAKES</h3>
-                            <p class="genre">CREATIVE WRITING</p>
-                        </hgroup>
-                        <picture style="display: block;">
-                            <source media="(width<=480px)" srcset="./assets/images/demos-phone/gs-phone.png">
-                            <source media="(width<=760px) and (width<768px)" srcset="./assets/images/demos-tablet/gs-tab.png">
-                            <source media="(width>=760px)" srcset="./assets/images/demos-desktop/gs-desk.png">
-                            <img src="./assets/images/demos-desktop/gh-desk.png" alt="Watercolor graphic of a garden with green trees and flowers">
-                        </picture>
-                        <div class="tags">
-                            <project-tag>poetry</project-tag>
-                        </div>
-                        <p class="preview">Reflections on mythical and physical visions of the self.</p>
-                        <p class="code">Contact me <a href="./form-with-js.html">here</a> if you want to read it or discuss poetry or writing.</p>
+                    <project-card
+                        proj_title="garden snakes"
+                        genre="creative writing"
+                        image_urls='["./assets/images/demos-desktop/gs-desk.png","./assets/images/demos-tablet/gs-tab.png","./assets/images/demos-phone/gs-phone.png"]'
+                        image_content="Photograph of the Wellington Arch, London taken by Carmen"
+                        tags='["poetry"]'
+                        preview="Reflections on mythical and physical visions of the self."
+                        synopsis="Reach out if you want to read it, or discuss anything about poetry and writing."
+                        link="./form-with-js.html"
+                    >
                     </project-card>
                 </div>
             </section>
