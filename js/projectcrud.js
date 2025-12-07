@@ -70,16 +70,19 @@ function createProjForm(event) {
     createForm.addEventListener("submit", (event) => {
         event.preventDefault();
         handleFormSave(event.target);
+        handleFormClose(event);
     });
     createForm.querySelector('.cancel').addEventListener("click", handleFormClose);
     
 }
-function handleFormSave(form) {
-    form.querySelector('.images')
+async function handleFormSave(form) {
+    const imageFiles = Array.from(form.querySelector('.images').files);
+    const base64Images = await Promise.all(imageFiles.map(file => fileToBase64(file)));
+
     const newProj = {
         proj_title: form.querySelector('.title').value,
         genre: form.querySelector('.genre').value,
-        image_urls: Array.from(form.querySelector('.images').files).map(file => URL.createObjectURL(file)),
+        image_urls: base64Images,
         image_content: `${form.querySelector('.title').value} demo`,
         tags: Array.from(form.querySelector('.tags').selectedOptions).map(tag => tag.value),
         preview: form.querySelector('.preview').value,
@@ -102,8 +105,18 @@ function handleFormSave(form) {
     // });
     // localStorage.setItem("projectloaded",false); // will update on next click
 }
-function handleFormClose(event) {
-    event.target.querySelector('.submit').removeEventListener("click",handleFormSave);
-    event.target.querySelector('.cancel').removeEventListener("click",handleFormClose);
+function handleFormClose(event) { // btn can be either submit or cancel
+    const form = event.target.closest('form');
+    form.querySelector('.submit').removeEventListener("click",handleFormSave);
+    form.querySelector('.cancel').removeEventListener("click",handleFormClose);
     event.target.remove();
+}
+
+function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result); // Base64 string
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+    });
 }
