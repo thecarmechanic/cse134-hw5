@@ -11,6 +11,7 @@
         <link href="./css/light.css" media="(prefers-color-scheme: light)" rel="stylesheet">
         <link href="./css/dark.css" media="(prefers-color-scheme: dark)" rel="stylesheet">
         <link href="./css/oldfashioned.css" media="not all" rel="stylesheet">
+        <link href="./css/forms.css" rel="stylesheet">
         <style>
             body main {
                 display: flex;
@@ -18,17 +19,10 @@
                 justify-content: center;
                 align-items: center;
             }
-            form {
-               display: grid;
-               grid-template-areas:
-               "content content"
-               "clear submit";
-               grid-template-columns: 1fr 1fr;
+            #contact {
                min-width: 50%;
-               border-radius: 10px;
-               padding: 2%;
             }
-            form fieldset {
+            #contact fieldset {
                 grid-area: content;
                 display: flex;
                 flex-direction: column;
@@ -36,32 +30,8 @@
                 margin: auto 0;
                 row-gap: 0.5rem;
             }
-            legend {
-                font-size: 1.25rem;
-                font-weight: 600;
-            }
-            label {
-                width: fit-content;
-                align-self: flex-start;
-                font-family:var(--default-body-font, sans-serif);
-                margin-bottom: -0.5rem;
-            }
-            input, textarea {
-                font-family:var(--default-body-font, sans-serif);
-                font-weight: 300;
-                border-style: solid;
-                border-width: 1px;
-            }
-            button {
-                justify-self: center;
-                align-self: center;
-                border-radius: 10px;;
-            }
-            #clear, #submit{
-                grid-area: clear;
-            }
-            #submit{
-                grid-area: submit;
+            #clear{
+                grid-area: "btn1";
             }
             #charcounter {
                 font-family:var(--default-body-font, sans-serif);
@@ -87,18 +57,6 @@
                 min-width: 50%;
                 padding: 0.5rem;
                 text-align: center;
-            }
-            textarea:placeholder-shown, input:placeholder-shown {
-                border-color: darkgray !important;
-            }
-            textarea:invalid:required, input:invalid:required {
-                border-color: var(--invalid-field);
-            }
-            textarea:valid, input:valid {
-                border-color: var(--valid-field);
-            }
-            textarea:focus, input:focus {
-                outline: 1px var(--default-emph-color) solid;
             }
         </style>
     </head>
@@ -141,7 +99,7 @@
                     <label id="charcounter" title="Character limit counter" for="message">0/500</label>
                 </fieldset>
                 <button id="clear" type="reset">Clear</button>
-                <button id="submit" type="submit">Submit</button>
+                <button class="submit" type="submit">Submit</button>
                 <input type="text" name="possible_bot" value="true" hidden>
                 <input type="text" id="field-errors" name="field-errors" style="position: absolute;" hidden>
             </form>

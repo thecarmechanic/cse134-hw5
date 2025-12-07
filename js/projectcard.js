@@ -3,24 +3,14 @@ class ProjectCard extends HTMLElement {
         super();
         this.attachShadow({ mode: 'open' });
     }
-
     connectedCallback() {
         const proj_title = this.getAttribute('proj_title') || 'Untitled';
         const genre = this.getAttribute('genre') || '';
-        
         const urls = JSON.parse(this.getAttribute('image_urls'));
-        try {
-            if (typeof urls !== 'object') {
-                throw new Error("attribute type error");
-            }
 
-        } catch {
-            console.error("image_urls attribute should be assigned as an array");
-        }
         const desktopurl = urls[0] || "";
         const tableturl = urls[1] || desktopurl;
         const mobileurl = urls[2] || tableturl;
-
         const imgcontent = this.getAttribute('img_content') || '';
         const preview = this.getAttribute('preview') || '';
         const synopsis = this.getAttribute('synopsis') || '';
@@ -32,30 +22,30 @@ class ProjectCard extends HTMLElement {
                 :host {
                     border: 1px solid var(--border-color);
                     display: grid;
-                    grid-template-columns: 1fr auto auto; /* Title expands, Genre auto, Menu auto */
+                    grid-template-columns: 1fr auto auto;
                     grid-template-rows: auto auto auto;
-                    row-gap: 0.5rem;  /* spacing between pic and content */
+                    row-gap: 0.5rem;
                     align-items: center;
                     padding: 0.75em;
-                    @media (min-width: 768px) {
+                    @media (min-width: 940px) {
                         font-size: 1rem;
                         width: 30vw;
                         max-width: 320px;
                     }
-                    @media (max-width: 768px) and (min-width: 480px) {
-                    font-size: 0.75rem;
-                    width: 30vw;
-                    min-width: 160px;
-                    max-width: 230px;
+                    @media (max-width: 940px) and (min-width: 720px) {
+                        font-size: 0.75rem;
+                        width: 30vw;
+                        min-width: 160px;
+                        max-width: 230px;
                     }
-                    @media (max-width: 480px) {
-                    font-size: 0.75rem;
-                    width: 75vw;
-                    max-width: 270px;
+                    @media (max-width: 720px) {
+                        font-size: 0.75rem;
+                        width: 75vw;
+                        max-width: 270px;
                     }
                 }
                 .cardHeader {
-                    grid-column: 1 / 3; /* Title + genre like a sub-area */
+                    grid-column: 1 / 3;
                     display: flex;
                     justify-content: space-between;
                     align-items: baseline;
@@ -67,12 +57,12 @@ class ProjectCard extends HTMLElement {
                     font-size: 1.25em;
                 }
                 .action-menu {
-                    grid-column: 3; /* last column */
+                    grid-column: 3;
                     cursor: pointer;
                     padding: 0;
                 }
                 picture, .tags, .content {
-                    grid-column: 1 / 4; /* full width */
+                    grid-column: 1 / 4;
                 }
                 .tags {
                     display: flex;
@@ -95,7 +85,7 @@ class ProjectCard extends HTMLElement {
                     text-decoration: underline;
                     color: var(--valid-field);
                 }
-                p {
+                p, label, textarea {
                     font-family: var(--default-body-font);
                 }
                 #menu-toggle {
@@ -117,7 +107,7 @@ class ProjectCard extends HTMLElement {
                 }
                 li[role="action"] {
                     border: 1px solid var(--border-color);
-                    backround-color
+                    background-color: var(--menu-item-color);
                 }
             </style>
             <hgroup class="cardHeader">
@@ -138,21 +128,20 @@ class ProjectCard extends HTMLElement {
                 </ul>
             </div>
             <picture style="display: block;">
-                <source media="(width<=480px)" srcset="${mobileurl}">
-                <source media="(width<=760px) and (width<768px)" srcset="${tableturl}">
-                <source media="(width>=760px)" srcset="${desktopurl}">
+                <source media="(width<=720px)" srcset="${mobileurl}">
+                <source media="(width<=940px) and (width>720px)" srcset="${tableturl}">
+                <source media="(width>940px)" srcset="${desktopurl}">
                 <img src="${desktopurl}" alt="${imgcontent}">
             </picture>
-            <div class="tags"></div>
             <div class="content">
+                <div class="tags"></div>
                 <p class="preview">${preview}</p>
                 <p class="synopsis">${synopsis}</p>
-                <p class="code">Learn more about my process <a href="${link}">here</a>.</p>
+                <p class="code">Learn more about my process <a class="url" href="${link}">here</a>.</p>
             </div>
         `;
         this.populateTags();
     }
-
     populateTags() {
         const tagContainer = this.shadowRoot.querySelector('.tags');
         const tags = JSON.parse(this.getAttribute('tags'));
@@ -160,7 +149,6 @@ class ProjectCard extends HTMLElement {
             if (typeof tags !== 'object') {
                 throw new Error("attribute type error");
             }
-
         } catch {
             console.error("tags attribute should be assigned as an array");
         }
@@ -170,6 +158,101 @@ class ProjectCard extends HTMLElement {
             tagContainer.appendChild(newTag);
         }
     }
-}
+    update() {
+        const preview = this.shadowRoot.querySelector('.preview');
+        const synopsis = this.shadowRoot.querySelector('.synopsis');
+        const link = this.shadowRoot.querySelector('.url');
+        const content = this.shadowRoot.querySelector('.content');
 
+        let form = document.createElement("form");
+        form.innerHTML = `
+            <style>
+                form {
+                    grid-column: 1/4;
+                }
+                input, textarea {
+                    font-size: 0.9em;
+                }
+            </style>
+            <label>Project Tags:</label>
+            <select class="tags" multiple>
+                <option value="html" sel>html</option>
+                <option value="css">css</option>
+                <option value="javascript">javascript</option>
+                <option value="html">python</option>
+                <option value="html">java</option>
+                <option value="html">ai</option>
+                <option value="html">deep reinforcement learning</option>
+            </select>
+            <label>Description:</label>
+            <input type="text" class="preview" value="${preview.textContent}">
+            <label>Learnings:</label>
+            <textarea rows="8" class="synopsis">${synopsis.textContent}</textarea>
+            <label>Access link:</label>
+            <input type="url" class="link" value="${link.getAttribute("href")}">
+            <button type="submit" class="submit">Save</button>
+            <button type="button" class="cancel">Cancel</button>
+        `;
+        content.replaceWith(form);
+
+        form.addEventListener("submit",async event=>{
+            event.preventDefault();
+            const newTags = Array.from(form.querySelector('.tags').selectedOptions).map(tag => tag.value);
+            const newPreview = form.querySelector('.preview').value;
+            const newSynopsis = form.querySelector('.synopsis').value;
+            const newLink = form.querySelector('.link').value;
+            //update local storage
+            const myKey = `p-${this.getAttribute('proj_title')}`.toLowerCase().replaceAll(' ', '-');
+            const currCardData = JSON.parse(localStorage.getItem(myKey));
+            currCardData['tags'] = newTags;
+            currCardData['preview'] = newPreview;
+            currCardData['synopsis'] = newSynopsis;
+            currCardData['link'] = newLink;
+
+            localStorage.setItem(myKey, JSON.stringify(currCardData));
+            // const response = await fetch(url, {
+            //     method: 'PUT', headers:{
+            //         'Content-Type': 'application/json',
+            //         'X-Master-Key':'$2a$10$ljkp2hT31vQmNcZh0aAt4e0WgQlJJLtvSTM6Zfl.bTxL9qo3xh9Nm',
+            //         'X-Access-Key': '$2a$10$CciXh/0vGHtYnt9dOzzuZ.3NghwTBH6a/uAUapK4fJH8GwHSA/5Z6'
+            //     }, body: JSON.stringify(currCardData)
+            // });
+            // localStorage.setItem("projectloaded",false); // will update on next click
+            // if (!response.ok) {console.log("fail")};
+            //exit edit view
+            this.exitForm(form,newTags,newPreview,newSynopsis,newLink);
+        });
+
+        form.querySelector('.cancel').addEventListener("click",event=>{
+            //exit edit view
+            this.exitForm(form,JSON.parse(this.getAttribute('tags')),preview.textContent,synopsis.textContent,link.getAttribute("href"));
+        });
+    }
+
+    exitForm(form_, tagset = null, pre, syn, href) {
+        let content = document.createElement("div");
+        content.className = "content";
+        content.innerHTML = `
+            <div class="tags"></div>
+            <p class="preview">${pre}</p>
+            <p class="synopsis">${syn}</p>
+            <p class="code">Learn more about my process <a class="url" href="${href}">here</a>.</p>
+        `;
+        
+        // Convert tagset if passed as string
+        if (typeof tagset === 'string') {
+            try {
+                tagset = JSON.parse(tagset);
+            } catch {
+                tagset = [];
+            }
+        }
+        if (Array.isArray(tagset)) {
+            this.setAttribute('tags', JSON.stringify(tagset))
+        };
+
+        form_.replaceWith(content);
+        this.populateTags();
+    }
+}
 customElements.define('project-card', ProjectCard);
