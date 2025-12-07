@@ -201,6 +201,7 @@ class ProjectCard extends HTMLElement {
             const newPreview = form.querySelector('.preview').value;
             const newSynopsis = form.querySelector('.synopsis').value;
             const newLink = form.querySelector('.link').value;
+
             //update local storage
             const myKey = `p-${this.getAttribute('proj_title')}`.toLowerCase().replaceAll(' ', '-');
             const currCardData = JSON.parse(localStorage.getItem(myKey));
@@ -210,7 +211,9 @@ class ProjectCard extends HTMLElement {
             currCardData['link'] = newLink;
 
             localStorage.setItem(myKey, JSON.stringify(currCardData));
-            // const response = await fetch(url, {
+
+            // update remote -- works, commented out so users don't do it
+            // const response = await fetch(``https://api.jsonbin.io/v3/b/6932af27ae596e708f850dcb"url``, {
             //     method: 'PUT', headers:{
             //         'Content-Type': 'application/json',
             //         'X-Master-Key':'$2a$10$ljkp2hT31vQmNcZh0aAt4e0WgQlJJLtvSTM6Zfl.bTxL9qo3xh9Nm',
@@ -219,6 +222,7 @@ class ProjectCard extends HTMLElement {
             // });
             // localStorage.setItem("projectloaded",false); // will update on next click
             // if (!response.ok) {console.log("fail")};
+
             //exit edit view
             this.exitForm(form,newTags,newPreview,newSynopsis,newLink);
         });
@@ -253,6 +257,20 @@ class ProjectCard extends HTMLElement {
 
         form_.replaceWith(content);
         this.populateTags();
+    }
+    disconnectedCallback() {
+        // delete from local
+        const myKey = `p-${this.getAttribute('proj_title')}`.toLowerCase().replaceAll(' ', '-');
+        localStorage.removeItem(myKey);
+        // delete from remote -- works so long as no updates arecommented out so users don't do it
+        // const response = await fetch(`https://api.jsonbin.io/v3/b/6932af27ae596e708f850dcb/${myKey}`, {
+        //     method: 'DELETE', headers:{
+        //         'Content-Type': 'application/json',
+        //         'X-Master-Key':'$2a$10$ljkp2hT31vQmNcZh0aAt4e0WgQlJJLtvSTM6Zfl.bTxL9qo3xh9Nm',
+        //         'X-Access-Key': '$2a$10$CciXh/0vGHtYnt9dOzzuZ.3NghwTBH6a/uAUapK4fJH8GwHSA/5Z6'
+        //     }
+        // });
+        // localStorage.setItem("projectloaded",false); // will update on next click
     }
 }
 customElements.define('project-card', ProjectCard);
