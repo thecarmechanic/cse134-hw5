@@ -78,6 +78,7 @@ button {
     background-color: var(--button-bg-color);
     color: var(--button-font-color);
     border-radius: 10px;
+    height: fit-content;
 }
 
 form {

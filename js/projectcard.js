@@ -140,6 +140,7 @@ class ProjectCard extends HTMLElement {
                 <p class="code">Learn more about my process <a class="url" href="${link}">here</a>.</p>
             </div>
         `;
+        this.id = `p-${this.getAttribute('proj_title')}`.toLowerCase().replaceAll(' ', '-');
         this.populateTags();
     }
     populateTags() {

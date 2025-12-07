@@ -12,10 +12,6 @@ window.addEventListener('DOMContentLoaded', () => {
 
 // Load from Remote
 async function getRemote() {
-    // remove redundancy
-    techProjContainer.innerHTML=``;
-    creativeProjContainer.innerHTML=``;
-
     let records = {}; // use to hold fetched data
     // Step 2: request
     const url = "https://api.jsonbin.io/v3/b/6932af27ae596e708f850dcb";
@@ -30,6 +26,10 @@ async function getRemote() {
         records = projectData.record;
 
         Object.keys(records).forEach(key => {
+            // remove redundancy
+            if (document.querySelector(`#${key}`)) {
+                return;
+            }
             const project = records[key];
             const newcard = document.createElement("project-card");
             
@@ -50,7 +50,6 @@ async function getRemote() {
             }
 
             // local storage support -- each time we load from remote successfully, update local
-            
             const myKey =`p-${project.proj_title}`.toLowerCase().replaceAll(' ', '-');
             if (!localStorage.getItem("projectsloaded")){
                 localStorage.setItem(myKey, JSON.stringify(project));
@@ -65,8 +64,8 @@ async function getRemote() {
 // Load from LocalStorage
 async function getLocal() {
     // prevent redundancy
-    techProjContainer.innerHTML=``;
-    creativeProjContainer.innerHTML=``;
+    // techProjContainer.innerHTML=``;
+    // creativeProjContainer.innerHTML=``;
 
     // Step 2: serialize json and store in localStorage
     if (!localStorage.getItem("projectsloaded")){ // first load pulls from the remote -- requires network
@@ -76,6 +75,10 @@ async function getLocal() {
         console.log("Truely local load");
         // Step 3: retrieve from local storage
        Object.keys(localStorage).forEach(key => {
+            // remove redundancy
+            if (document.querySelector(`#${key}`)) {
+                return;
+            }
             if(!key.startsWith("p-",0)) return;
             const project = JSON.parse(localStorage.getItem(key));
             const newcard = document.createElement("project-card");
