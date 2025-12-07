@@ -27,6 +27,7 @@ createBtns.forEach(btn => {
 function createProjForm(event) {
     const btn = event.currentTarget;
     console.log("click registered");
+    const location = btn.target.closest("section").getAttribute("id");
 
     const createForm = document.createElement("form");
     createForm.innerHTML = `
@@ -65,6 +66,7 @@ function createProjForm(event) {
         <input type="url" class="link" placeholder="https://github.com/">
         <button type="submit" class="submit">Save</button>
         <button type="button" class="cancel">Cancel</button>
+        <input type="hidden" class="type" value=${location}>
     `;
     btn.parentNode.insertBefore(createForm, btn);
     createForm.addEventListener("submit", (event) => {
@@ -73,27 +75,26 @@ function createProjForm(event) {
         handleFormClose(event);
     });
     createForm.querySelector('.cancel').addEventListener("click", handleFormClose);
-    
 }
 async function handleFormSave(form) {
     const imageFiles = Array.from(form.querySelector('.images').files);
-    const base64Images = await Promise.all(imageFiles.map(file => fileToBase64(file)));
+    const images = await Promise.all(imageFiles.map(file => fileToImgUrl(file)));
 
     const newProj = {
         proj_title: form.querySelector('.title').value,
         genre: form.querySelector('.genre').value,
-        image_urls: base64Images,
+        image_urls: images,
         image_content: `${form.querySelector('.title').value} demo`,
         tags: Array.from(form.querySelector('.tags').selectedOptions).map(tag => tag.value),
         preview: form.querySelector('.preview').value,
         synopsis: form.querySelector('.synopsis').value,
-        link: form.querySelector('.link').value
+        link: form.querySelector('.link').value,
+        type: form.querySelector('.type').value
     }
     const projKey = `p-${newProj["proj_title"]}`.toLowerCase().replaceAll(' ', '-');
 
     // save to local
     localStorage.setItem(projKey, JSON.stringify(newProj));
-    localStorage.setItem("projectsloaded",true);
 
     // save to remote
     // await fetch(``https://api.jsonbin.io/v3/b/6932af27ae596e708f850dcb"url``, {
@@ -103,16 +104,15 @@ async function handleFormSave(form) {
     //         'X-Access-Key': '$2a$10$CciXh/0vGHtYnt9dOzzuZ.3NghwTBH6a/uAUapK4fJH8GwHSA/5Z6'
     //     }, body: JSON.stringify(newProj)
     // });
-    // localStorage.setItem("projectloaded",false); // will update on next click
 }
 function handleFormClose(event) { // btn can be either submit or cancel
     const form = event.target.closest('form');
     form.querySelector('.submit').removeEventListener("click",handleFormSave);
     form.querySelector('.cancel').removeEventListener("click",handleFormClose);
-    event.target.remove();
+    form.remove();
 }
-
-function fileToBase64(file) {
+// handle user image file upload -- resolve to usable url
+function fileToImgUrl(file) {
     return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => resolve(reader.result); // Base64 string

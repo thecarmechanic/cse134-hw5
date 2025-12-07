@@ -15,6 +15,7 @@ class ProjectCard extends HTMLElement {
         const preview = this.getAttribute('preview') || '';
         const synopsis = this.getAttribute('synopsis') || '';
         const link = this.getAttribute('link') || '';
+        const type = this.getAttribute('type') || '';
 
         // create component template
         this.shadowRoot.innerHTML += `
@@ -259,6 +260,7 @@ class ProjectCard extends HTMLElement {
         form_.replaceWith(content);
         this.populateTags();
     }
+    
     disconnectedCallback() {
         // delete from local
         const myKey = `p-${this.getAttribute('proj_title')}`.toLowerCase().replaceAll(' ', '-');
