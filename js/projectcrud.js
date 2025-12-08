@@ -13,7 +13,10 @@ document.addEventListener('click', (event) => {
     const delTrigger = path.find(el => el?.id === "delete"); // checks that delete is clicked
     if (delTrigger) {
         console.log(`Deleting card: ${card}`);
-        card.remove();
+        card.style.transition = "opacity 0.5s";
+        card.style.opacity = 0;
+        //card.style.height = 0;
+        setTimeout(() => card.remove(), 500);
     }
 });
 
@@ -112,7 +115,9 @@ function handleFormClose(event) { // btn can be either submit or cancel
     const form = event.target.closest('form');
     form.querySelector('.submit').removeEventListener("click",handleFormSave);
     form.querySelector('.cancel').removeEventListener("click",handleFormClose);
-    form.remove();
+    form.style.transition = "opacity .5s";
+    form.style.opacity = 0;
+    setTimeout(() => form.remove(), 500);
 }
 // handle user image file upload -- resolve to usable url
 function fileToImgUrl(file) {

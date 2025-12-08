@@ -33,13 +33,7 @@
             }
 
             page-preview:hover {
-                @media (prefers-color-scheme: light) {
-                    background-color: var(--light-emph-color, lightgray);
-                }
-                @media (prefers-color-scheme: dark) {
-                    background-color: var(--dark-emph-color, darkgray);
-                }
-                background-color: light-dark(var(--light-emph-color), var(--dark-emph-color));
+                 background-color: var(--emph-color, gray);
             }
 
             .see-more {
@@ -84,13 +78,7 @@
                     border-top: 0.5px solid;
                     margin: 0;
                     border-color: inherit;
-                    @media (prefers-color-scheme: light) {
-                        background-color: var(--light-topnav-bg-color);
-                    }
-                    @media (prefers-color-scheme: dark) {
-                        background-color: var(--dark-topnav-bg-color);
-                    }
-                    background-color: light-dark(var(--light-topnav-bg-color), var(--dark-topnav-bg-color));
+                    background-color: var(--header-bg-color);
                 }
 
                 .side-content > h2,

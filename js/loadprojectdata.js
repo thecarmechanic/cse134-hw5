@@ -72,7 +72,7 @@ function createProjectCard(jsonObj) {
     newcard.setAttribute("synopsis", jsonObj.synopsis);
     newcard.setAttribute("link", jsonObj.link);
     newcard.setAttribute("type", jsonObj.type);
-    
+
     const genre = jsonObj["genre"].toLowerCase();
     const type = jsonObj["type"].toLowerCase();
     if (type.includes("creative") || genre.includes("writing") || genre.includes("art") || genre.includes("travel")) {

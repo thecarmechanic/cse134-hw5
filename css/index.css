@@ -81,6 +81,11 @@ button {
     height: fit-content;
 }
 
+button:hover {
+    padding: 0.5em 0.75em;
+    color: var(--button-hover-color);
+}
+
 form {
     border: 1px solid var(--border-color);
     background-color: var(--emph-color);
@@ -151,7 +156,6 @@ main .author, .subtitle {
         flex-direction: column;
         gap: 0.5rem;
     }
-
 }
 
 .delay-reder { /* apply this class to images as site gets more complex*/
@@ -159,6 +163,10 @@ main .author, .subtitle {
 }
 
 /* || SHARED ANIMATIONS */
+* {
+    transition: all 0.2s;
+}
+
 @view-transition {
     navigation: auto;
 }
@@ -168,12 +176,18 @@ main .author, .subtitle {
   0% {
     opacity: 0;
   }
-
   100% {
     opacity: 1;
   }
 }
-
+@keyframes fadeOut {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
 @keyframes fadeInFromCenter {
     0% {
     opacity: 0;
@@ -184,7 +198,20 @@ main .author, .subtitle {
     transform: scale(1); /* Ends at full size */
     }
 }
+@keyframes fadeOutFromEdge {
+    0% {
+    opacity: 1;
+    transform: scale(1); /* Starts from full size */
+    }
+    100% {
+    opacity: 1;
+    transform: scale(0.25); /* Shrinks */
+    }
+}
 /* Apply the custom animation to the old and new page states */
+::view-transition-old(root) {
+  animation: 1s fadeOutFromEdge;
+}
 ::view-transition-new(root) {
-  animation: 2s ease-in fadeIn;
+  animation: 1s ease-in fadeInFromCenter;
 }
