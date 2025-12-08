@@ -32,8 +32,13 @@ function createProject(event) {
     createForm.innerHTML = `
         <style>
             form {
-                display: grid;
-                width: fit-content;
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+            }
+            .form-actions{
+                display: flex;
+                justify-content: space-around;
             }
         </style>
         <label>Title:</label>
@@ -63,8 +68,10 @@ function createProject(event) {
         <textarea rows="8" class="synopsis" placeholder="Describe what you learned from the project."></textarea>
         <label>Access link:</label>
         <input type="url" class="link" placeholder="https://github.com/">
-        <button type="submit" class="submit">Save</button>
-        <button type="button" class="cancel">Cancel</button>
+        <div class="form-actions">
+            <button type="submit" class="submit">Save</button>
+            <button type="button" class="cancel">Cancel</button>
+        </div>
         <input type="hidden" class="type" value=${location}>
     `;
     btn.parentNode.insertBefore(createForm, btn);
