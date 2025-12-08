@@ -84,6 +84,7 @@ button {
 button:hover {
     padding: 0.5em 0.75em;
     color: var(--button-hover-color);
+    cursor: pointer;
 }
 
 form {
@@ -118,9 +119,34 @@ header .topnav {
 header scheme-toggle {
     display: flex;
     justify-content: center;
-    gap: 0.25rem;
-    vertical-align: center;
     align-items: center;
+    padding: 0.125em;
+    width: fit-content;
+    border: 0.125em solid var(--border-color);
+    border-radius: calc(infinity * 1px);
+    align-self: center;
+}
+
+scheme-toggle > button {
+    margin: 0;
+    padding-block: 0.25em;
+    padding-inline: 0.5em;
+    border: none;
+    border-radius: calc(infinity * 1px);
+    background-color: transparent;
+    cursor: pointer;
+    color: var(--font-color);
+    font-weight: 700;
+
+    &[aria-pressed='true']{
+        background-color: var(--font-color);
+        color: var(--bg-color);
+    }
+}
+
+scheme-toggle > button:hover {
+    padding-block: 0.25em;
+    padding-inline: 0.5em;
 }
 
 main .author, .subtitle {
