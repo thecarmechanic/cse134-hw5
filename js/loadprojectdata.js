@@ -29,11 +29,9 @@ async function getRemote() {
                 return;
             }
             const projectData = records[key];
-            const projectCard = createProjectCard(projectData);
-            addCardToPage(projectCard);
+            createProjectCard(projectData);
 
             // local storage support -- each time we load from remote successfully, update local
-            // const myKey =`p-${newProject.proj_title}`.toLowerCase().replaceAll(' ', '-');
             if (!localStorage.getItem("projectsloaded")){
                 localStorage.setItem(key, JSON.stringify(projectData));
             }
@@ -59,8 +57,7 @@ async function getLocal() {
             }
             if(!key.startsWith("p-",0)) return;
             const projectData = JSON.parse(localStorage.getItem(key));
-            const projectCard = createProjectCard(projectData);
-            addCardToPage(projectCard);
+            createProjectCard(projectData);
         });
     }
 }
@@ -75,14 +72,12 @@ function createProjectCard(jsonObj) {
     newcard.setAttribute("synopsis", jsonObj.synopsis);
     newcard.setAttribute("link", jsonObj.link);
     newcard.setAttribute("type", jsonObj.type);
-    return newcard;
-}
-function addCardToPage(project) {
-    const genre = project.getAttribute(".genre").toLowerCase();
-    const type = project.getAttribute(".type").toLowerCase();
+    
+    const genre = jsonObj["genre"].toLowerCase();
+    const type = jsonObj["type"].toLowerCase();
     if (type.includes("creative") || genre.includes("writing") || genre.includes("art") || genre.includes("travel")) {
-        creativeProjContainer.prepend(project);
+        creativeProjContainer.prepend(newcard);
     } else {
-        techProjContainer.prepend(project);
+        techProjContainer.prepend(newcard);
     }
 }

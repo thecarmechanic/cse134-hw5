@@ -110,6 +110,15 @@ class ProjectCard extends HTMLElement {
                     border: 1px solid var(--border-color);
                     background-color: var(--menu-item-color);
                 }
+                picture {
+                    margin: 0.5em 0;
+                    width: 100%;
+                }
+                picture img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                }
             </style>
             <hgroup class="cardHeader">
                 <h3>${proj_title.toUpperCase()}</h3>
@@ -129,9 +138,9 @@ class ProjectCard extends HTMLElement {
                 </ul>
             </div>
             <picture style="display: block;">
-                <source media="(width<=720px)" srcset="${mobileurl}">
-                <source media="(width<=940px) and (width>720px)" srcset="${tableturl}">
-                <source media="(width>940px)" srcset="${desktopurl}">
+                <source media="(max-width: 720px)" srcset="${mobileurl}">
+                <source media="(max-width: 940px) and (min-width: 721px)" srcset="${tableturl}">
+                <source media="(min-width: 941px)" srcset="${desktopurl}">
                 <img src="${desktopurl}" alt="${imgcontent}">
             </picture>
             <div class="content">

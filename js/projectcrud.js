@@ -1,4 +1,3 @@
-// This file triggers Create, Update, and Delete operations for project cards
 document.addEventListener('click', (event) => {
     let card = event.target.closest('project-card');
     if (!card) return;
@@ -21,13 +20,13 @@ document.addEventListener('click', (event) => {
 // create
 const createBtns = document.querySelectorAll('.create');
 createBtns.forEach(btn => {
-    btn.addEventListener("click", createProjForm);
+    btn.addEventListener("click", createProject);
 });
 
-function createProjForm(event) {
+function createProject(event) {
     const btn = event.currentTarget;
     console.log("click registered");
-    const location = btn.target.closest("section").getAttribute("id");
+    const location = event.target.closest("section").getAttribute("id");
 
     const createForm = document.createElement("form");
     createForm.innerHTML = `
@@ -92,10 +91,7 @@ async function handleFormSave(form) {
         type: form.querySelector('.type').value
     }
     const projKey = `p-${newProj["proj_title"]}`.toLowerCase().replaceAll(' ', '-');
-
-    // save to local
-    localStorage.setItem(projKey, JSON.stringify(newProj));
-
+    localStorage.setItem(projKey, JSON.stringify(newProj)); // save to local
     // save to remote
     // await fetch(``https://api.jsonbin.io/v3/b/6932af27ae596e708f850dcb"url``, {
     //     method: 'POST', headers:{
