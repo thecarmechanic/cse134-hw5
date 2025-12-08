@@ -162,7 +162,8 @@ submit.addEventListener("click", () => {
     validateForm();
 });
 
-contactForm.addEventListener("submit", () => {
+contactForm.addEventListener("submit", event => {
+    event.preventDefault();
     error_field.value = JSON.stringify(form_errors);
     showInfo();
     return;
